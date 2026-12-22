@@ -1,6 +1,6 @@
 /**
  * @module integrations/googleAds
- * Google Ads API v18 integration definition.
+ * Google Ads API v26 integration definition.
  *
  * All requests require:
  *   - Authorization: Bearer <access_token>  (OAuth2)
@@ -61,7 +61,7 @@ Each step must complete before the next because later operations reference earli
 Requires \`developerToken\` (one-time approval from Google) **plus** an OAuth2 refresh token. 400 errors saying "developer token is not approved" mean the app has not been granted standard access — surface this to the user, don't retry.
 `,
 	apiSetup: {
-		baseUrl: 'https://googleads.googleapis.com/v18',
+		baseUrl: 'https://googleads.googleapis.com/v26',
 		headers: {
 			'developer-token': '{{ config.developerToken }}',
 			'login-customer-id': '{{ config.managerCustomerId }}',
@@ -113,13 +113,11 @@ Requires \`developerToken\` (one-time approval from Google) **plus** an OAuth2 r
 			endpoint: '/customers/{{ input.customerId }}/googleAds:search',
 			body: {
 				query: '{{ input.query }}',
-				pageSize: '{{ input.pageSize }}',
 				pageToken: '{{ input.pageToken }}',
 			},
 			inputSchema: z.object({
 				customerId: z.string().describe('Google Ads customer ID'),
 				query: z.string().describe('GAQL query string'),
-				pageSize: z.number().int().min(1).max(10000).optional().describe('Number of results per page (max 10000)'),
 				pageToken: z.string().optional().describe('Page token from a previous search response'),
 			}),
 		},
